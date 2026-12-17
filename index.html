@@ -156,33 +156,62 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
 .x-btn svg{width:17px;height:17px}
 .sheet .body{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
 .sheet img.main{width:100%;border-radius:16px;display:block}
-.peek-photo{position:relative;border-radius:16px;overflow:hidden}
-.peek-photo img.main{border-radius:0}
-.peek-label{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12px;color:var(--accent);margin-bottom:6px}
-.peek-activity{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px}
-.peek-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
-  background:rgba(20,12,8,.62);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
-.peek-badge svg{width:14px;height:14px}
-
+/* そっとのぞき見る（アプリ版スクショ準拠） */
+.sheet.peek{background:var(--bg)}
+.sheet.peek .sheet-head{display:none}
+.sheet.peek .body{padding:0 0 calc(22px + env(safe-area-inset-bottom))}
+.peek-photo{position:relative;overflow:hidden;border-radius:24px 24px 0 0}
+.peek-photo img.main{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 64%;display:block;border-radius:0}
 .peek-tint{position:absolute;inset:0;pointer-events:none}
-.tint-night img.main{filter:brightness(.72) saturate(.85)}
-.tint-night .peek-tint{background:rgba(30,40,90,.18)}
-.tint-morning img.main{filter:brightness(1.08) sepia(.18)}
+.tint-night img.main{filter:brightness(.78) saturate(.88)}
+.tint-night .peek-tint{background:rgba(30,40,90,.16)}
+.tint-morning img.main{filter:brightness(1.07) sepia(.16)}
 .tint-morning .peek-tint{background:rgba(255,190,110,.10)}
-.tint-evening img.main{filter:brightness(.96) sepia(.35) saturate(1.15)}
+.tint-evening img.main{filter:brightness(.97) sepia(.32) saturate(1.14)}
 .tint-evening .peek-tint{background:rgba(240,130,50,.12)}
-.mood-row{display:flex;align-items:center;gap:10px;margin-top:10px}
-.mood-label{width:96px;flex:none;font-size:13px;font-weight:700}
-.mood-track{flex:1;height:12px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
+.peek-badge{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);
+  display:inline-flex;align-items:center;gap:6px;background:rgba(15,9,6,.66);color:#fff;
+  border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;line-height:1.35}
+.peek-badge svg{width:16px;height:16px;flex:none}
+.peek-content{padding:16px 20px 0}
+.peek-kicker{display:flex;align-items:center;gap:7px;color:var(--dim);
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:14px}
+.peek-kicker svg{width:17px;height:17px}
+.peek-status{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:23px;
+  line-height:1.4;margin-top:8px}
+.peek-murmur{display:inline-block;margin-top:11px;background:var(--accent-soft);color:var(--accent);
+  border-radius:15px;padding:9px 16px;font-family:"Zen Maru Gothic",sans-serif;
+  font-weight:900;font-size:16px}
+.peek-chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
+.peek-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  padding:8px 13px;font-size:12.8px;font-weight:700;line-height:1.4}
+.peek-chip svg{width:17px;height:17px;flex:none}
+.peek-chip.weather{background:var(--sage-soft);color:var(--sage)}
+.peek-chip.countdown{background:var(--pink-soft);color:var(--pink)}
+.peek-sun{color:var(--dim);font-size:13px;font-weight:700;margin-top:11px}
+.mood-card{border:1px solid var(--border);border-radius:18px;padding:13px 16px;margin-top:14px}
+.mood-row{display:flex;align-items:center;gap:12px}
+.mood-row+.mood-row{margin-top:12px}
+.mood-ic{display:flex;color:var(--dim);flex:none}
+.mood-ic svg{width:19px;height:19px}
+.mood-label{width:94px;flex:none;font-size:14px;font-weight:700}
+.mood-track{flex:1;height:13px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
 .mood-fill{display:block;height:100%;border-radius:999px}
-.mood-val{width:30px;flex:none;text-align:right;font-weight:900;font-family:"Zen Maru Gothic",sans-serif}
-.footprint{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--pink);font-size:13px;font-weight:700}
-.footprint svg{width:15px;height:15px;flex:none}
-.repeek-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer;
-  background:var(--surface);color:var(--accent);border:2px solid var(--accent);
-  font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;border-radius:999px;padding:12px;margin-top:16px}
-.repeek-btn svg{width:18px;height:18px}
-.weather-box{background:var(--surface-alt);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.7;margin-top:12px}
+.mood-word{width:74px;flex:none;text-align:right;font-weight:900;font-size:14.5px;
+  font-family:"Zen Maru Gothic",sans-serif}
+.peek-hint{display:flex;align-items:flex-start;gap:9px;margin-top:16px;font-size:14.5px;
+  font-weight:700;line-height:1.6}
+.peek-hint svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
+.footprint{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--pink);
+  font-size:14px;font-weight:700}
+.footprint svg{width:16px;height:16px;flex:none}
+.peek-btns{display:flex;gap:12px;margin-top:18px}
+.repeek-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  background:transparent;color:var(--accent);border:2px solid var(--accent);
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16.5px;
+  border-radius:999px;padding:13px 8px}
+.repeek-btn svg{width:19px;height:19px;flex:none}
+.peek-btns .close-btn{flex:1;margin-top:0;padding:13px 8px;font-size:16.5px}
 .close-btn{display:block;width:100%;border:0;cursor:pointer;background:var(--accent);color:#fff;
   font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;border-radius:999px;padding:14px;margin-top:16px}
 .empty{color:var(--dim);text-align:center;padding:36px 0;font-size:14px}
@@ -216,6 +245,11 @@ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
 sunrise:'<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
 sunset:'<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+sparkles:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+fish:'<path d="M6.5 12c2.5-3.6 6.2-5.5 10-5.5 1.8 0 3.4.5 4.5 1.4-1 .9-1.5 2.3-1.5 4.1s.5 3.2 1.5 4.1c-1.1.9-2.7 1.4-4.5 1.4-3.8 0-7.5-1.9-10-5.5Z"/><path d="M6.5 12 3 8.5v7Z"/><path d="M16.5 10.5h.01"/>',
+heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
 cloudsun:'<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>'
 };
 const icon=(n,s)=>`<svg width="${s||22}" height="${s||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
@@ -421,6 +455,7 @@ function renderProfile(){
   }).join("")}</div>`;
 }
 function openSheet(title,html){
+  document.querySelector(".sheet").classList.remove("peek");
   document.getElementById("sheetTitle").textContent=title;
   document.getElementById("sheetBody").innerHTML=html;
   document.getElementById("modalBack").classList.add("open");
@@ -471,19 +506,19 @@ function peekRandoms(seed){
   return [next(),next(),next(),next(),next(),next(),next()];
 }
 const PEEK_TEXTS={
-  deep_night:["丸くなって、すやすや眠っているわよ","耳だけぴくぴくさせて、眠っているわ","しっぽを抱えて、夢の中ね"],
-  morning:["起きたてで、毛づくろいの真っ最中よ","朝の光を浴びて、伸びをしているわ","顔を洗って、今日の支度ね"],
-  forenoon:["元気に歩き回って、探検中よ","鳥の声に耳を澄ませているわ","風の匂いを嗅いで、ごきげんね"],
-  noon:["日向でぽかぽか、お昼寝の時間ね","お昼を食べて、まったりしているわ","影の涼しいところで休んでいるの"],
-  afternoon:["のんびり歩いて、景色を眺めているわよ","蝶々を目で追いかけているの","木陰でひと休みしているわ"],
-  evening:["夕焼けを眺めて、うっとりしているわよ","今日の旅を振り返っているの","夕方の風が気持ちいいわね"],
-  night:["静かな夜ね。耳を澄まして、遠くの音を聞いてるわよ","星空を見上げているの","今日はここでゆっくり休むわね"],
-  bedtime:["そろそろ寝る時間ね。丸くなっているわ","あくびをして、眠そうにしているの","おやすみ前の毛づくろいよ"],
-  rain:["雨宿りしながら、外を眺めているわよ","濡れない場所で、じっとしているの","雨音を聞いて、のんびりしているわ"],
-  snow:["雪に肉球の足あとをつけて歩いているわよ","白い息を吐いて、きょろきょろしているの","雪の冷たさに、足をぷるぷる振っているわ"],
-  fog:["霧の中を、そろそろ歩いているわよ","霧で景色が見えなくて、首をかしげているの","しっとりした空気の中で休んでいるわ"],
-  hot:["涼しい影で、のびーっと伸びているわよ","暑くて、だらんとしているの","風の通る場所で休んでいるわ"],
-  cold:["寒くて、まんまるに丸くなっているわよ","日向の暖かい場所を探しているの","しっぽを体に巻いて暖を取っているわ"]
+  deep_night:[["おててを顔に当てて、丸まって寝ているの","あったかいわね…"],["しっぽを抱えて、すやすや眠っているわよ","夢の中でも歩いてるの…"],["耳だけぴくぴくさせて、眠っているわ","しーっ、静かにね…"]],
+  morning:[["起きたてで、顔を洗っているの","おはよう、今日も歩くわよ"],["朝の光を浴びて、ぐーんと伸びをしているわ","気持ちいい朝ね"],["毛づくろいして、身だしなみを整えているの","きれいにしてから出発よ"]],
+  forenoon:[["鳥の声に耳を澄ませて、探検中よ","あっちに何かいるかしら"],["風の匂いを嗅いで、きょろきょろしているわ","いい匂いがするの"],["元気に歩き回って、あたりを見回しているの","今日も発見がありそうね"]],
+  noon:[["日向でぽかぽか、うとうとしているの","お昼寝の時間ね…"],["影の涼しいところで、丸くなっているわ","まったりするの"],["お昼を食べて、満足そうに座っているわよ","おなかいっぱいね"]],
+  afternoon:[["蝶々を目で追いかけて、首をかしげているの","まてまて、どこへ行くの"],["木陰でひと休みして、景色を眺めているわ","のんびりいきましょう"],["のんびり歩いて、足あとを残しているの","旅の記録ね"]],
+  evening:[["夕焼けを眺めて、うっとりしているの","きれいな色ね…"],["夕方の風に吹かれて、目を細めているわ","今日もよく歩いたわよ"],["今日の旅を振り返って、座っているの","明日はどこへ行こうかしら"]],
+  night:[["星空を見上げて、静かに座っているの","星がきれいね"],["耳を澄まして、遠くの音を聞いているわ","夜の音がするの"],["今日はここで休もうと、丸くなっているの","おやすみの支度ね"]],
+  bedtime:[["おててを顔に当てて、丸まって寝ているの","あったかいわね…"],["あくびをして、眠そうに目を閉じているわ","そろそろ寝る時間ね…"],["おやすみ前の毛づくろいをしているの","明日も歩くわよ"]],
+  rain:[["雨宿りしながら、雨音を聞いているの","雨も悪くないわね"],["濡れない場所で、じっと外を眺めているわ","止むまで待つの"],["軒下で丸くなって、休んでいるの","しっとりした空気ね"]],
+  snow:[["雪に肉球の足あとをつけて、歩いているの","つめたいけど楽しいわ"],["白い息を吐いて、きょろきょろしているわ","真っ白な世界ね"],["足をぷるぷる振って、雪を落としているの","冷たかったわ"]],
+  fog:[["霧の中を、そろそろ歩いているの","先が見えないわね"],["霧で景色が見えなくて、首をかしげているわ","どこかしら、ここ"],["しっとりした空気の中で、座っているの","幻想的ね"]],
+  hot:[["涼しい影で、のびーっと伸びているの","暑い日は無理しないの"],["風の通る場所で、だらんとしているわ","涼しい風が気持ちいいわ"],["影を探して、ぺたんと座っているの","ひと休みね"]],
+  cold:[["寒くて、まんまるに丸くなっているの","あったかくするの"],["日向の暖かい場所で、うとうとしているわ","ぽかぽかね"],["しっぽを体に巻いて、暖を取っているの","寒い日も歩くわよ"]]
 };
 const PEEK_MOOD={
   deep_night:[95,30,60],morning:[40,85,80],forenoon:[30,55,90],noon:[65,40,85],
@@ -538,6 +573,11 @@ async function peek(){
   if(document.getElementById("modalBack").classList.contains("open"))renderPeek(false);
 }
 function repeek(){peekCount++;renderPeek(false)}
+function moodWord(kind,val){
+  if(kind==="sleep")return val>=80?"とろとろ":val>=60?"ねむい":val>=40?"うとうと":"ぱっちり";
+  if(kind==="hunger")return val>=80?"おなかぺこぺこ":val>=60?"小腹がすいた":val>=40?"ほどほど":"満足";
+  return val>=80?"ごきげん":val>=60?"いい感じ":val>=40?"ふつう":"しょんぼり";
+}
 function renderPeek(loading){
   const e=entries()[0];if(!e)return;
   const now=jstNow();
@@ -547,19 +587,19 @@ function renderPeek(loading){
   let seed=`${now.date}T${now.hh}|${e.prefecture}|${e.place_name}`;
   if(peekCount>0)seed+=`|${peekCount}`;
   const [r1,r2,r3,r4,r5,r6,r7]=peekRandoms(seed);
-  const stateText=PEEK_TEXTS[cat][Math.floor(r1*3)];
+  const [stateText,murmur]=PEEK_TEXTS[cat][Math.floor(r1*3)];
   const base=PEEK_MOOD[cat];
   const moods=[
-    ["眠さ",clampMood(base[0]+Math.floor(r2*11)-5),"var(--pink)"],
-    ["おなかすき度",clampMood(base[1]+Math.floor(r3*11)-5),"var(--accent)"],
-    ["ごきげん度",clampMood(base[2]+Math.floor(r4*11)-5),"var(--sage)"]
+    ["moon","眠さ","sleep",clampMood(base[0]+Math.floor(r2*11)-5),"var(--pink)"],
+    ["fish","おなかすき度","hunger",clampMood(base[1]+Math.floor(r3*11)-5),"var(--accent)"],
+    ["heart","ごきげん度","cheer",clampMood(base[2]+Math.floor(r4*11)-5),"var(--sage)"]
   ];
   const idx=ROUTE.indexOf(e.prefecture);
   const nextPref=idx>=0&&idx<ROUTE.length-1?ROUTE[idx+1]:null;
   const hints=nextPref?[
-    `${e.prefecture}をもう少し回ってから、${nextPref}へ進むつもりよ。たぶんね`,
-    `明日は${nextPref}かしら。楽しみだわ`,
-    `${nextPref}のほうから、いい風が吹いてくる気がするの`
+    `風の匂いを嗅いで、${nextPref}のほうを気にしているわ`,
+    `${nextPref}のほうから、いい風が吹いてくる気がするの`,
+    `明日は${nextPref}かしら。楽しみだわ`
   ]:["そろそろ千葉へ帰る頃ね。長い旅だったわ"];
   const hint=hints[Math.floor(r5*hints.length)];
   let footprint="";
@@ -569,32 +609,39 @@ function renderPeek(loading){
     :"近くに、しゃとうの足あとがあるわ。会えるかしら";
   const tint=(timeCat==="deep_night"||timeCat==="bedtime"||timeCat==="night")?"tint-night"
     :timeCat==="morning"?"tint-morning":timeCat==="evening"?"tint-evening":"";
-  const isDay=now.h>=6&&now.h<18;
   const countdown=w?peekCountdown(now,w.sunrise,w.sunset,w.sunriseTomorrow):"";
-  const weatherHtml=loading||!w?"現地の天気を確認中だよ…"
-    :w.live?`いまの現地は<b>${WCODE[w.code]||""} ${w.temp}℃</b>よ。${countdown?`<br>${countdown}ね。`:""}<br>日の出 ${esc(w.sunrise)} ・ 日の入り ${esc(w.sunset)} ね。`
-    :`現地の天気は確認できなかったわね。${e.weather?`<br>最後の写真では${esc(e.weather)}${e.temperature_c!=null?" "+e.temperature_c+"℃":""}だったわよ。`:""}${countdown?`<br>${countdown}ね。`:""}${w.sunrise&&w.sunset?`<br>日の出 ${esc(w.sunrise)} ・ 日の入り ${esc(w.sunset)} ね。`:""}`;
+  const cdSuffix={deep_night:"今夜はゆっくり休むのよ",bedtime:"今夜はゆっくり休むのよ",
+    night:"今夜はゆっくり休むのよ",morning:"朝の光が楽しみね",forenoon:"今日も歩くわよ",
+    noon:"お昼寝のあとに歩くの",afternoon:"夕焼けが楽しみね",evening:"きれいな夕焼けね"}[timeCat];
+  const weatherChip=loading||!w?`${icon("cloud",17)}現地の天気を確認中よ`
+    :w.live?`${icon("cloud",17)}現地は${WCODE[w.code]||""} ${w.temp}°C`
+    :`${icon("cloud",17)}${e.weather?`最後の写真では${esc(e.weather)}${e.temperature_c!=null?" "+e.temperature_c+"°C":""}だったわよ`:"現地の天気は確認できなかったわね"}`;
   openSheet("そっとのぞき見中…",`
     <div class="peek-photo ${tint}"><img class="main" src="${esc(e.image)}" alt=""><span class="peek-tint"></span>
-      <span class="peek-badge">${icon(isDay?"sun":"moon",14)}いま ${now.hhmm} ・ ${esc(e.prefecture)}${e.city?" "+esc(e.city):""}</span></div>
-    <div class="peek-activity paper-dots">
-      <div class="peek-label">いまのもずく</div>
-      <div class="diary" style="font-size:17px">「${esc(stateText)}」</div>
-      <div class="sub" style="margin-top:6px">${esc(e.prefecture)}${e.city?"・"+esc(e.city):""}の${esc(e.place_name)}のあたりにいるわよ</div></div>
-    <div class="weather-box">${weatherHtml}</div>
-    <div class="peek-activity">
-      <div class="peek-label">気分メーター</div>
-      ${moods.map(([label,val,color])=>`<div class="mood-row"><span class="mood-label">${label}</span>
-        <span class="mood-track"><span class="mood-fill" style="width:${val}%;background:${color}"></span></span>
-        <span class="mood-val">${val}</span></div>`).join("")}
-    </div>
-    <div class="peek-activity paper-dots">
-      <div class="peek-label">次に行きそうな場所</div>
-      <div class="diary" style="font-size:16px">「${esc(hint)}」</div>
-      ${footprint?`<div class="footprint">${icon("paw",15)}${esc(footprint)}</div>`:""}
-    </div>
-    <button class="repeek-btn" onclick="repeek()">${icon("eye",18)}もう一度のぞく</button>
-    <button class="close-btn" onclick="closeModal()">そっと閉じる</button>`);
+      <span class="peek-badge">${icon("pin",16)}${esc(e.prefecture)}${e.city?"・"+esc(e.city):""} ${esc(e.place_name)}のあたり</span></div>
+    <div class="peek-content">
+      <div class="peek-kicker">${icon("sparkles",17)}いまの様子</div>
+      <div class="peek-status">${esc(stateText)}</div>
+      <div><span class="peek-murmur">「${esc(murmur)}」</span></div>
+      <div class="peek-chips">
+        <span class="peek-chip weather">${weatherChip}</span>
+        ${countdown?`<span class="peek-chip countdown">${icon("sunrise",17)}${esc(countdown)}・${cdSuffix}</span>`:""}
+      </div>
+      ${w&&w.sunrise&&w.sunset?`<div class="peek-sun">日の出 ${esc(w.sunrise)} / 日の入り ${esc(w.sunset)}</div>`:""}
+      <div class="mood-card">
+        ${moods.map(([ic,label,kind,val,color])=>`<div class="mood-row">
+          <span class="mood-ic">${icon(ic,19)}</span><span class="mood-label">${label}</span>
+          <span class="mood-track"><span class="mood-fill" style="width:${val}%;background:${color}"></span></span>
+          <span class="mood-word">${moodWord(kind,val)}</span></div>`).join("")}
+      </div>
+      <div class="peek-hint">${icon("compass",19)}<span>${esc(hint)}</span></div>
+      ${footprint?`<div class="footprint">${icon("paw",16)}${esc(footprint)}</div>`:""}
+      <div class="peek-btns">
+        <button class="repeek-btn" onclick="repeek()">${icon("eye",19)}もう一度のぞく</button>
+        <button class="close-btn" onclick="closeModal()">そっと閉じる</button>
+      </div>
+    </div>`);
+  document.querySelector(".sheet").classList.add("peek");
 }
 function go(t){tab=t;render();window.scrollTo({top:0})}
 function renderTabs(){
