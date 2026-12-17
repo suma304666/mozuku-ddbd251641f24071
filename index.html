@@ -158,17 +158,8 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
 .sheet img.main{width:100%;border-radius:16px;display:block}
 .peek-photo{position:relative;border-radius:16px;overflow:hidden}
 .peek-photo img.main{border-radius:0}
-.peek-tint{position:absolute;inset:0;pointer-events:none}
 .peek-label{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12px;color:var(--accent);margin-bottom:6px}
 .peek-activity{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px}
-.mood-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-top:12px}
-.mood-row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:8px}
-.mood-row b{text-align:right;font-size:12px;color:var(--dim)}
-.mood-track{height:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
-.mood-fill{height:100%;border-radius:999px;transition:width .6s}
-.hint-box{border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.7;margin-top:12px}
-.hint-box.sage{background:var(--sage-soft)}
-.hint-box.pink{background:var(--pink-soft)}
 .peek-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
   background:rgba(20,12,8,.62);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
 .peek-badge svg{width:14px;height:14px}
@@ -437,148 +428,48 @@ function openMail(i){
   renderTabs();
 }
 const WCODE={0:"快晴",1:"晴れ",2:"晴れ時々曇り",3:"曇り",45:"霧",48:"霧",51:"小雨",53:"小雨",55:"小雨",56:"小雨",57:"小雨",61:"雨",63:"雨",65:"強い雨",66:"雨",67:"雨",71:"雪",73:"雪",75:"強い雪",77:"雪",80:"にわか雨",81:"にわか雨",82:"強いにわか雨",85:"雪",86:"雪",95:"雷雨",96:"雷雨",99:"雷雨"};
-/* そっとのぞき見る 共通仕様 PEEK_SPEC.md（アプリと決定的に連動） */
-function fnv1a(str){
-  let h=2166136261;
-  for(const b of new TextEncoder().encode(str)){h^=b;h=Math.imul(h,16777619);}
-  return h>>>0;
-}
-function mulberry32(a){
-  return function(){
-    a|=0;a=a+0x6D2B79F5|0;
-    let t=Math.imul(a^a>>>15,1|a);
-    t=t+Math.imul(t^t>>>7,61|t)^t;
-    return ((t^t>>>14)>>>0)/4294967296;
-  };
-}
+/* そっとのぞき見る（作り替え前のアプリ版の形） */
 function jstNow(){
-  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
   const o={};p.forEach(x=>o[x.type]=x.value);
-  return {y:+o.year,mo:+o.month,d:+o.day,h:+o.hour%24,mi:+o.minute,
-    hhmm:`${o.hour%24}`.padStart(2,"0")+":"+o.minute,
-    key:`${o.year}-${o.month}-${o.day}T${`${o.hour%24}`.padStart(2,"0")}`};
+  const h=+o.hour%24;
+  return {h,hhmm:`${h}`.padStart(2,"0")+":"+o.minute};
 }
-const PEEK_TEXT={
-  deep_night:["丸くなって、すやすや眠っているわよ","耳だけぴくぴくさせて、眠っているわ","しっぽを抱えて、夢の中ね"],
-  morning:["起きたてで、毛づくろいの真っ最中よ","朝の光を浴びて、伸びをしているわ","顔を洗って、今日の支度ね"],
-  forenoon:["元気に歩き回って、探検中よ","鳥の声に耳を澄ませているわ","風の匂いを嗅いで、ごきげんね"],
-  noon:["日向でぽかぽか、お昼寝の時間ね","お昼を食べて、まったりしているわ","影の涼しいところで休んでいるの"],
-  afternoon:["のんびり歩いて、景色を眺めているわよ","蝶々を目で追いかけているの","木陰でひと休みしているわ"],
-  evening:["夕焼けを眺めて、うっとりしているわよ","今日の旅を振り返っているの","夕方の風が気持ちいいわね"],
-  night:["静かな夜ね。耳を澄まして、遠くの音を聞いてるわよ","星空を見上げているの","今日はここでゆっくり休むわね"],
-  bedtime:["そろそろ寝る時間ね。丸くなっているわ","あくびをして、眠そうにしているの","おやすみ前の毛づくろいよ"],
-  rain:["雨宿りしながら、外を眺めているわよ","濡れない場所で、じっとしているの","雨音を聞いて、のんびりしているわ"],
-  snow:["雪に肉球の足あとをつけて歩いているわよ","白い息を吐いて、きょろきょろしているの","雪の冷たさに、足をぷるぷる振っているわ"],
-  fog:["霧の中を、そろそろ歩いているわよ","霧で景色が見えなくて、首をかしげているの","しっとりした空気の中で休んでいるわ"],
-  hot:["涼しい影で、のびーっと伸びているわよ","暑くて、だらんとしているの","風の通る場所で休んでいるわ"],
-  cold:["寒くて、まんまるに丸くなっているわよ","日向の暖かい場所を探しているの","しっぽを体に巻いて暖を取っているわ"]
-};
-const PEEK_MOOD={deep_night:[95,30,60],morning:[40,85,80],forenoon:[30,55,90],noon:[65,40,85],
-  afternoon:[45,60,88],evening:[55,80,82],night:[75,50,75],bedtime:[88,35,70],
-  rain:[70,55,65],snow:[50,65,85],fog:[60,55,70],hot:[70,45,55],cold:[65,60,60]};
-function peekTimeCategory(h){
-  return h<5?"deep_night":h<9?"morning":h<12?"forenoon":h<14?"noon":h<17?"afternoon":h<20?"evening":h<23?"night":"bedtime";
+function peekMessage(h){
+  if(h<5)return "すやすや眠ってるわよ";
+  if(h<9)return "おはよう。今日も歩くわよ";
+  if(h<12)return "元気に探検してるの";
+  if(h<15)return "日向ぼっこしてるの";
+  if(h<17)return "のんびり歩いてるわよ";
+  if(h<20)return "夕焼けがきれいね";
+  if(h<23)return "今日はここで休むわね";
+  return "そろそろ寝る時間ね";
 }
-function peekCategory(h,code,temp){
-  if(code!=null){
-    if([71,73,75,77,85,86].includes(code))return "snow";
-    if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(code))return "rain";
-    if([45,48].includes(code))return "fog";
-  }
-  if(temp!=null&&temp>=30)return "hot";
-  if(temp!=null&&temp<=3)return "cold";
-  return peekTimeCategory(h);
-}
-function peekCompute(e,now,count,code,temp){
-  const seed=`${now.key}|${e.prefecture}|${e.place_name}`+(count>0?`|${count}`:"");
-  const rnd=mulberry32(fnv1a(seed));
-  const r1=rnd(),r2=rnd(),r3=rnd(),r4=rnd(),r5=rnd(),r6=rnd(),r7=rnd();
-  const cat=peekCategory(now.h,code,temp);
-  const activity=PEEK_TEXT[cat][Math.floor(r1*3)];
-  const clamp=v=>Math.max(5,Math.min(98,v));
-  const mood=PEEK_MOOD[cat].map((base,i)=>clamp(base+Math.floor([r2,r3,r4][i]*11)-5));
-  const idx=ROUTE.indexOf(e.prefecture);
-  const next=idx>=0&&idx<ROUTE.length-1?ROUTE[idx+1]:null;
-  let hint;
-  if(!next)hint="そろそろ千葉へ帰る頃ね。長い旅だったわ";
-  else hint=[
-    `${e.prefecture}をもう少し回ってから、${next}へ進むつもりよ。たぶんね`,
-    `明日は${next}かしら。楽しみだわ`,
-    `${next}のほうから、いい風が吹いてくる気がするの`][Math.floor(r5*3)];
-  let paw="";
-  if(e.guest_name&&e.guest_mode==="together")paw=`${e.guest_name}も近くで休んでるわよ`;
-  else if(r6<0.35){
-    const catName=r7<0.5?"こなちゃん":"しゃとう";
-    paw=`近くに、${catName}の足あとがあるわ。会えるかしら`;
-  }
-  return {activity,mood,hint,paw};
-}
-function moodMeters(vals){
-  const rows=[["眠さ",vals[0],"var(--pink)"],["おなかすき度",vals[1],"var(--accent)"],["ごきげん度",vals[2],"var(--sage)"]];
-  return `<div class="mood-box"><div class="peek-label">いまの気分</div>`+rows.map(([l,v,c])=>
-    `<div class="mood-row"><span>${l}</span><div class="mood-track"><div class="mood-fill" style="width:${v}%;background:${c}"></div></div><b>${v}%</b></div>`).join("")+`</div>`;
-}
-function photoTint(timeCat){
-  if(["deep_night","bedtime","night"].includes(timeCat))
-    return {filter:"brightness(.72) saturate(.85) hue-rotate(12deg)",overlay:"linear-gradient(180deg,rgba(24,32,72,.34),rgba(10,14,40,.42))"};
-  if(timeCat==="morning")
-    return {filter:"brightness(1.06) saturate(1.08) sepia(.22)",overlay:"linear-gradient(180deg,rgba(255,176,102,.20),rgba(255,214,170,.08))"};
-  if(timeCat==="evening")
-    return {filter:"brightness(.94) saturate(1.12) sepia(.30)",overlay:"linear-gradient(180deg,rgba(255,122,61,.24),rgba(122,52,80,.18))"};
-  return {filter:"none",overlay:"transparent"};
-}
-function countdownText(now,sunrise,sunset,tomorrowSunrise){
-  const toMin=s=>{const[a,b]=s.split(":").map(Number);return a*60+b;};
-  const cur=now.h*60+now.mi;
-  const fmt=m=>`あと${Math.floor(m/60)}時間${m%60}分`;
-  if(sunrise&&cur<toMin(sunrise))return `日の出まで${fmt(toMin(sunrise)-cur)}`;
-  if(sunset&&cur<toMin(sunset))return `日の入りまで${fmt(toMin(sunset)-cur)}`;
-  if(tomorrowSunrise)return `明日の日の出まで${fmt(toMin(tomorrowSunrise)+1440-cur)}`;
-  return "";
-}
-let peekCount=0,peekWeatherCache=null;
-async function peek(count){
+async function peek(){
   const e=entries()[0];if(!e)return;
-  peekCount=count||0;
-  const now=jstNow(),tint=photoTint(peekTimeCategory(now.h));
+  const now=jstNow();
   const isDay=now.h>=6&&now.h<18;
   openSheet("そっとのぞき見中…",`
-    <div class="peek-photo"><img class="main" id="peekImg" src="${esc(e.image)}" alt="" style="filter:${tint.filter}">
-      <div class="peek-tint" id="peekTint" style="background:${tint.overlay}"></div>
-      <span class="peek-badge" id="peekBadge">${icon(isDay?"sun":"moon",14)}いま ${now.hhmm} ・ ${esc(e.prefecture)}${e.city?" "+esc(e.city):""}</span></div>
-    <div class="peek-activity paper-dots"><div class="peek-label">いまのもずく</div>
-      <div class="diary" id="peekActivity" style="font-size:17px">そっと様子を見ているわね…</div>
+    <div class="peek-photo"><img class="main" src="${esc(e.image)}" alt="">
+      <span class="peek-badge">${icon(isDay?"sun":"moon",14)}いま ${now.hhmm} ・ ${esc(e.prefecture)}${e.city?" "+esc(e.city):""}</span></div>
+    <div class="peek-activity paper-dots">
+      <div class="diary" style="font-size:17px">「${peekMessage(now.h)}」</div>
       <div class="sub" style="margin-top:6px">${esc(e.prefecture)}${e.city?"・"+esc(e.city):""}の${esc(e.place_name)}のあたりにいるわよ</div></div>
     <div class="weather-box" id="peekWeather">現地の天気を確認中だよ…</div>
-    <div id="peekRest"></div>
-    <button class="close-btn" onclick="peek(${peekCount+1})">もう一度のぞく</button>
     <button class="close-btn" onclick="closeModal()">そっと閉じる</button>`);
-  let code=null,temp=null,weatherHtml="";
-  const cacheKey=`${now.key}|${e.lat??35.6}|${e.lng??140.1}`;
+  let weatherHtml="";
   try{
-    if(!peekWeatherCache||peekWeatherCache.key!==cacheKey){
-      const lat=e.lat??35.6,lng=e.lng??140.1;
-      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code&daily=sunrise,sunset&forecast_days=2&timezone=Asia%2FTokyo`);
-      const j=await r.json();
-      peekWeatherCache={key:cacheKey,code:j.current.weather_code,temp:Math.round(j.current.temperature_2m),
-        sr:j.daily.sunrise[0].slice(11),ss:j.daily.sunset[0].slice(11),
-        sr2:j.daily.sunrise[1]?j.daily.sunrise[1].slice(11):null};
-    }
-    const w=peekWeatherCache;code=w.code;temp=w.temp;
-    weatherHtml=`いまの現地は<b>${WCODE[code]||""} ${temp}℃</b>よ。<br>日の出 ${w.sr} ・ 日の入り ${w.ss} ね。<br>${esc(countdownText(now,w.sr,w.ss,w.sr2))}`;
+    const lat=e.lat??35.6,lng=e.lng??140.1;
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=Asia%2FTokyo`);
+    const j=await r.json();
+    const code=j.current.weather_code,temp=Math.round(j.current.temperature_2m);
+    const sr=j.daily.sunrise[0].slice(11),ss=j.daily.sunset[0].slice(11);
+    weatherHtml=`いまの現地は<b>${WCODE[code]||""} ${temp}℃</b>よ。<br>日の出 ${sr} ・ 日の入り ${ss} ね。`;
   }catch(_){
-    const cd=countdownText(now,e.sunrise,e.sunset,e.sunrise);
-    weatherHtml=`現地の天気は確認できなかったわね。${e.weather?`<br>最後の写真では${esc(e.weather)}${e.temperature_c!=null?" "+e.temperature_c+"℃":""}だったわよ。`:""}${cd?`<br>${esc(cd)}`:""}`;
+    weatherHtml=`現地の天気は確認できなかったわね。${e.weather?`<br>最後の写真では${esc(e.weather)}${e.temperature_c!=null?" "+e.temperature_c+"℃":""}だったわよ。`:""}${e.sunrise&&e.sunset?`<br>日の出 ${esc(e.sunrise)} ・ 日の入り ${esc(e.sunset)} ね。`:""}`;
   }
-  const res=peekCompute(e,now,peekCount,code,temp);
-  const act=document.getElementById("peekActivity");
-  if(act)act.textContent=`「${res.activity}」`;
   const el=document.getElementById("peekWeather");
   if(el)el.innerHTML=weatherHtml;
-  const rest=document.getElementById("peekRest");
-  if(rest)rest.innerHTML=`${moodMeters(res.mood)}
-    <div class="hint-box sage"><div class="peek-label">次に行きそうな場所</div><div>「${esc(res.hint)}」</div></div>
-    ${res.paw?`<div class="hint-box pink"><div class="peek-label">足あとの気配</div><div>「${esc(res.paw)}」</div></div>`:""}`;
 }
 function go(t){tab=t;render();window.scrollTo({top:0})}
 function renderTabs(){
