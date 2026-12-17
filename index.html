@@ -261,7 +261,9 @@ const visited=()=>[...new Set(entries().map(e=>e.prefecture))];
 const todayJST=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
 const fmtDT=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 const fmtMD=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日`};
-const guestText=e=>!e.guest_name?"":e.guest_mode==="together"?`${e.guest_name}と一緒に旅してるわよ`:e.guest_mode==="farewell"?`${e.guest_name}とお別れしたわよ`:`${e.guest_name}に会ったわよ`;
+const hasGuest=(e,name)=>!!e.guest_name&&e.guest_name.split("・").includes(name);
+const guestLabel=e=>e.guest_name?e.guest_name.split("・").join("と"):"";
+const guestText=e=>!e.guest_name?"":e.guest_mode==="together"?`${guestLabel(e)}と一緒に旅してるわよ`:e.guest_mode==="farewell"?`${guestLabel(e)}とお別れしたわよ`:`${guestLabel(e)}に会ったわよ`;
 function chips(e){
   let h=`<span class="chip date">${icon("camera")}${fmtDT(e.taken_at)}</span>`;
   h+=`<span class="chip place">${icon("pin")}${esc(e.prefecture)}${e.city?"・"+esc(e.city):""} ${esc(e.place_name)}</span>`;
@@ -361,8 +363,8 @@ function renderMap(){
 }
 function renderAlbum(){
   const es=entries();
-  const count=n=>es.filter(e=>e.guest_name===n).length;
-  const list=filter==="all"?es:es.filter(e=>e.guest_name===filter);
+  const count=n=>es.filter(e=>hasGuest(e,n)).length;
+  const list=filter==="all"?es:es.filter(e=>hasGuest(e,filter));
   const groups=[];
   for(const e of list){
     const d=e.taken_at.slice(0,10);
@@ -406,15 +408,15 @@ function renderMail(){
 }
 function guestStats(name){
   const es=[...DATA.entries].sort((a,b)=>a.taken_at.localeCompare(b.taken_at));
-  const mine=es.filter(e=>e.guest_name===name);
+  const mine=es.filter(e=>hasGuest(e,name));
   let episodes=0,prev=null;
   for(const e of es){
-    if(e.guest_name===name&&e.guest_mode==="together"&&prev!=="together")episodes++;
-    prev=e.guest_name===name?e.guest_mode:null;
+    if(hasGuest(e,name)&&e.guest_mode==="together"&&prev!=="together")episodes++;
+    prev=hasGuest(e,name)?e.guest_mode:null;
   }
   const last=mine[mine.length-1];
   const latest=entries()[0];
-  const togetherNow=latest&&latest.guest_name===name&&latest.guest_mode==="together";
+  const togetherNow=latest&&hasGuest(latest,name)&&latest.guest_mode==="together";
   return {count:mine.length,episodes,last,togetherNow};
 }
 function guestCard(name,img,desc){
@@ -603,7 +605,7 @@ function renderPeek(loading){
   ]:["そろそろ千葉へ帰る頃ね。長い旅だったわ"];
   const hint=hints[Math.floor(r5*hints.length)];
   let footprint="";
-  if(e.guest_mode==="together"&&e.guest_name)footprint=`${e.guest_name}も近くで休んでるわよ`;
+  if(e.guest_mode==="together"&&e.guest_name)footprint=`${guestLabel(e)}も近くで休んでるわよ`;
   else if(r6<0.35)footprint=r7<0.5
     ?"近くに、こなちゃんの足あとがあるわ。会えるかしら"
     :"近くに、しゃとうの足あとがあるわ。会えるかしら";
