@@ -110,18 +110,14 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .album-card{position:relative}
 .fav-btn{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;
-  border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,253,248,.88);color:var(--dim);box-shadow:0 2px 8px rgba(60,35,15,.25)}
-.fav-btn svg{width:19px;height:19px;display:block}
-.fav-btn.on{color:var(--pink)}
-.fav-btn.on svg{fill:var(--pink);stroke:var(--pink)}
-.fav-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer;
-  background:var(--pink-soft);color:var(--pink);border:2px solid var(--pink);
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
+  background:rgba(255,253,248,.88);color:var(--pink);box-shadow:0 2px 8px rgba(60,35,15,.25)}
+.fav-btn svg{width:19px;height:19px;display:block;fill:var(--pink);stroke:var(--pink)}
+.fav-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--pink);color:#fff;
   font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;
   border-radius:999px;padding:11px;margin-top:12px}
-.fav-wide svg{width:19px;height:19px;flex:none}
-.fav-wide.on{background:var(--pink);color:#fff}
-.fav-wide.on svg{fill:#fff;stroke:#fff}
+.fav-wide svg{width:19px;height:19px;flex:none;fill:#fff;stroke:#fff}
 .mail-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   padding:14px;margin:10px 0;color:var(--text);box-shadow:var(--shadow)}
@@ -278,23 +274,7 @@ const fmtMD=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}�
 const hasGuest=(e,name)=>!!e.guest_name&&e.guest_name.split("・").includes(name);
 const guestLabel=e=>e.guest_name?e.guest_name.split("・").join("と"):"";
 const guestText=e=>!e.guest_name?"":e.guest_mode==="together"?`${guestLabel(e)}と一緒に旅してるわよ`:e.guest_mode==="farewell"?`${guestLabel(e)}とお別れしたわよ`:`${guestLabel(e)}に会ったわよ`;
-const favKey=e=>e.taken_at+"|"+e.place_name;
-function favs(){try{return JSON.parse(localStorage.getItem("mozuku-favorites")||"[]")}catch(_){return[]}}
-const isFav=e=>favs().includes(favKey(e));
-function toggleFav(key,ev){
-  if(ev)ev.stopPropagation();
-  let f=favs();
-  f=f.includes(key)?f.filter(k=>k!==key):[...f,key];
-  try{localStorage.setItem("mozuku-favorites",JSON.stringify(f))}catch(_){}
-  const on=f.includes(key);
-  document.querySelectorAll("[data-fav-key]").forEach(b=>{
-    if(b.dataset.favKey!==key)return;
-    b.classList.toggle("on",on);
-    b.setAttribute("aria-pressed",on?"true":"false");
-    if(b.classList.contains("fav-wide"))b.innerHTML=icon("heart",19)+(on?"お気に入り済み":"お気に入りに追加");
-  });
-  if(tab==="album")render();
-}
+const isFav=e=>!!e.is_favorite;
 function chips(e){
   let h=`<span class="chip date">${icon("camera")}${fmtDT(e.taken_at)}</span>`;
   h+=`<span class="chip place">${icon("pin")}${esc(e.prefecture)}${e.city?"・"+esc(e.city):""} ${esc(e.place_name)}</span>`;
@@ -415,12 +395,12 @@ function renderAlbum(){
     return `<div class="group-head">${g.date===today?"今日":fmtMD(g.date)}<span>${esc(prefs)}</span></div>
     <div class="album-grid">${g.items.map(e=>`
       <div class="album-card" role="button" tabindex="0" onclick="openEntry('${esc(e.taken_at)}')">
-        <button class="fav-btn ${isFav(e)?"on":""}" data-fav-key="${esc(favKey(e))}" aria-pressed="${isFav(e)?"true":"false"}" aria-label="お気に入り" onclick="toggleFav(this.dataset.favKey,event)">${icon("heart",19)}</button>
+        ${isFav(e)?`<span class="fav-btn" aria-label="お気に入り">${icon("heart",19)}</span>`:""}
         <img src="${esc(e.image)}" alt=""><div class="pad">
         <div class="t">${esc(e.place_name)}</div>
         ${e.guest_name?`<div class="chips" style="margin-top:6px"><span class="chip guest">${icon("cat")}${esc(guestText(e))}</span></div>`:""}
         <div class="d">「${esc(e.diary)}」</div></div></div>`).join("")}</div>`;
-  }).join(""):`<div class="empty">${filter==="fav"?"お気に入りはまだないわね。写真のハートを押すと、ここに集まるよ":"まだ写真がないわね"}</div>`}`;
+  }).join(""):`<div class="empty">${filter==="fav"?"お気に入りはまだないわね。アプリで付けたお気に入りが、ここに集まるよ":"まだ写真がないわね"}</div>`}`;
 }
 const mailKey=m=>m.created_at+"|"+m.title;
 function readMails(){try{return JSON.parse(localStorage.getItem("mozuku-read-mails")||"[]")}catch(_){return[]}}
@@ -501,7 +481,7 @@ function openEntry(takenAt){
   const e=entries().find(x=>x.taken_at===takenAt);if(!e)return;
   openSheet(e.place_name,`
     <img class="main" src="${esc(e.image)}" alt="">
-    <button class="fav-wide ${isFav(e)?"on":""}" data-fav-key="${esc(favKey(e))}" aria-pressed="${isFav(e)?"true":"false"}" onclick="toggleFav(this.dataset.favKey,event)">${icon("heart",19)}${isFav(e)?"お気に入り済み":"お気に入りに追加"}</button>
+    ${isFav(e)?`<div class="fav-wide">${icon("heart",19)}お気に入り</div>`:""}
     <div class="paper-dots" style="border-radius:14px;padding:14px;margin-top:12px">
       <div class="diary">「${esc(e.diary)}」</div>${chips(e)}</div>`);
 }
