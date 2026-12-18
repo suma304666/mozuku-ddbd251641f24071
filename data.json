@@ -152,6 +152,23 @@
       "guest_mode": null,
       "image": "photos/2026-12-18-1952-tokawa-station.jpg",
       "is_favorite": false
+    },
+    {
+      "city": "銚子市",
+      "diary": "屏風ヶ浦の崖が屏風みたいに続いてるわよ。朝の曇り空でも、海の音が大きく聞こえるね",
+      "guest_mode": null,
+      "guest_name": null,
+      "image": "photos/2026-12-19-0837-byobugaura.jpg",
+      "lat": 35.7075,
+      "lng": 140.79,
+      "place_name": "屏風ヶ浦",
+      "prefecture": "千葉県",
+      "sunrise": "06:41",
+      "sunset": "16:25",
+      "taken_at": "2026-12-19T08:37",
+      "temperature_c": 12,
+      "weather": "曇り",
+      "is_favorite": false
     }
   ],
   "mails": [
@@ -165,5 +182,5 @@
       "title": "出発のあいさつよ"
     }
   ],
-  "updated": "2026-12-18T19:52:00+09:00"
+  "updated": "2026-12-19T08:37:00+09:00"
 }
