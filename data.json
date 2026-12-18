@@ -95,6 +95,22 @@
       "taken_at": "2026-12-18T11:23",
       "temperature_c": 17,
       "weather": "晴れ"
+    },
+    {
+      "city": "銚子市",
+      "diary": "犬吠埼の白い灯台、海風でひげがぴんぴんよ。でも太平洋がきらきらして最高ね",
+      "guest_mode": null,
+      "guest_name": null,
+      "image": "photos/2026-12-18-1441-inubosaki-lighthouse.jpg",
+      "lat": 35.70778,
+      "lng": 140.86861,
+      "place_name": "犬吠埼灯台",
+      "prefecture": "千葉県",
+      "sunrise": "06:41",
+      "sunset": "16:25",
+      "taken_at": "2026-12-18T14:41",
+      "temperature_c": 18,
+      "weather": "晴れ時々曇り"
     }
   ],
   "mails": [
@@ -108,5 +124,5 @@
       "title": "出発のあいさつよ"
     }
   ],
-  "updated": "2026-12-18T11:23"
+  "updated": "2026-12-18T14:41:00+09:00"
 }
