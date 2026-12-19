@@ -203,6 +203,23 @@
    "guest_mode": null,
    "image": "photos/2026-12-19-1441-kashima-jingu.jpg",
    "is_favorite": false
+  },
+  {
+   "taken_at": "2026-12-19T17:18",
+   "prefecture": "茨城県",
+   "city": "神栖市",
+   "place_name": "息栖神社",
+   "diary": "息栖神社の灯籠の明かり、ほんのり暖かいわよ。毛づくろいして、今日の疲れを落とすね",
+   "weather": "曇りがち",
+   "temperature_c": 11,
+   "sunrise": "06:42",
+   "sunset": "16:26",
+   "lat": 35.8858056,
+   "lng": 140.6251333,
+   "guest_name": null,
+   "guest_mode": null,
+   "image": "photos/2026-12-19-1718-ikisu-jinja.jpg",
+   "is_favorite": false
   }
  ],
  "mails": [
@@ -225,5 +242,5 @@
    "title": "茨城に入ったわよ"
   }
  ],
- "updated": "2026-12-19T14:41:00+09:00"
+ "updated": "2026-12-19T17:18"
 }
