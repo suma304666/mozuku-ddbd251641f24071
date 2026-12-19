@@ -220,6 +220,23 @@
    "guest_mode": null,
    "image": "photos/2026-12-19-1718-ikisu-jinja.jpg",
    "is_favorite": false
+  },
+  {
+   "taken_at": "2026-12-19T19:52",
+   "prefecture": "茨城県",
+   "city": "神栖市",
+   "place_name": "鹿島港",
+   "diary": "鹿島港の工場夜景、水面までキラキラよ。クレーンの明かりを眺めてたら、眠くなってきたわね",
+   "weather": "曇り",
+   "temperature_c": 11,
+   "sunrise": "06:42",
+   "sunset": "16:26",
+   "lat": 35.912035,
+   "lng": 140.669252,
+   "guest_name": null,
+   "guest_mode": null,
+   "image": "photos/2026-12-19-1952-kashima-port.jpg",
+   "is_favorite": false
   }
  ],
  "mails": [
@@ -242,5 +259,5 @@
    "title": "茨城に入ったわよ"
   }
  ],
- "updated": "2026-12-19T17:18"
+ "updated": "2026-12-19T19:52"
 }
