@@ -186,6 +186,23 @@
    "guest_mode": null,
    "image": "photos/2026-12-19-1123-choshi-fishing-port.jpg",
    "is_favorite": false
+  },
+  {
+   "taken_at": "2026-12-19T14:41",
+   "prefecture": "茨城県",
+   "city": "鹿嶋市",
+   "place_name": "鹿島神宮 楼門前",
+   "diary": "利根川を渡って茨城入りよ。鹿島神宮の朱い楼門、曇り空でもぱっと目立つわね",
+   "weather": "曇りがち",
+   "temperature_c": 13,
+   "sunrise": "06:42",
+   "sunset": "16:26",
+   "lat": 35.96886,
+   "lng": 140.63149,
+   "guest_name": null,
+   "guest_mode": null,
+   "image": "photos/2026-12-19-1441-kashima-jingu.jpg",
+   "is_favorite": false
   }
  ],
  "mails": [
@@ -197,7 +214,16 @@
    "place_name": "作新台公園",
    "prefecture": "千葉県",
    "title": "出発のあいさつよ"
+  },
+  {
+   "body": "銚子から利根川を渡って、茨城県に入ったわよ。鹿島神宮の朱い楼門の前で、旅の無事をお願いしてきたの。千葉は楽しかったけれど、ここからは茨城をゆっくり回るわね。もずくより",
+   "created_at": "2026-12-19T14:41",
+   "image": null,
+   "kind": "letter",
+   "place_name": "鹿島神宮",
+   "prefecture": "茨城県",
+   "title": "茨城に入ったわよ"
   }
  ],
- "updated": "2026-12-19T11:23:00+09:00"
+ "updated": "2026-12-19T14:41:00+09:00"
 }
