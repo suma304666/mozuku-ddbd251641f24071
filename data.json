@@ -271,6 +271,23 @@
       "guest_mode": null,
       "image": "photos/2026-12-20-1441-suigo-itako-ayame-garden.jpg",
       "is_favorite": false
+    },
+    {
+      "taken_at": "2026-12-20T17:18",
+      "prefecture": "茨城県",
+      "city": "潮来市",
+      "place_name": "長勝寺 山門前",
+      "diary": "長勝寺の山門の軒下、雨音がぽつぽつよ。丸まって温まったら、もう少しだけ休むわね",
+      "weather": "雨",
+      "temperature_c": 4,
+      "sunrise": "6:43",
+      "sunset": "16:27",
+      "lat": 35.941861,
+      "lng": 140.545306,
+      "guest_name": null,
+      "guest_mode": null,
+      "image": "photos/2026-12-20-1718-choshoji-itako.jpg",
+      "is_favorite": false
     }
   ],
   "mails": [
@@ -293,5 +310,5 @@
       "title": "茨城に入ったわよ"
     }
   ],
-  "updated": "2026-12-20T14:41"
+  "updated": "2026-12-20T17:18"
 }
