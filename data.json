@@ -237,6 +237,23 @@
    "guest_mode": null,
    "image": "photos/2026-12-19-1952-kashima-port.jpg",
    "is_favorite": false
+  },
+  {
+   "taken_at": "2026-12-20T11:23",
+   "prefecture": "茨城県",
+   "city": "潮来市",
+   "place_name": "道の駅いたこ",
+   "diary": "道の駅いたこの軒下で雨宿りよ。しゃとうが通りすがって、青い目でちらっと見ていったわね",
+   "weather": "雨",
+   "temperature_c": 7,
+   "sunrise": "6:43",
+   "sunset": "16:27",
+   "lat": 35.94631,
+   "lng": 140.58925,
+   "guest_name": "しゃとう",
+   "guest_mode": "passing",
+   "image": "photos/2026-12-20-1123-michi-no-eki-itako.jpg",
+   "is_favorite": false
   }
  ],
  "mails": [
@@ -259,5 +276,5 @@
    "title": "茨城に入ったわよ"
   }
  ],
- "updated": "2026-12-19T19:52"
+ "updated": "2026-12-20T11:23"
 }
