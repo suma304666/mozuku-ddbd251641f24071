@@ -621,7 +621,7 @@ function renderPeek(loading){
   let footprint="";
   if(e.guest_mode==="together"&&e.guest_name)footprint=`${guestLabel(e)}も近くで休んでるわよ`;
   else if(r6<0.35)footprint=r7<0.5
-    ?"近くに、こなちゃんの足あとがあるわ。会えるかしら"
+    ?"近くに、こなの足あとがあるわ。会えるかしら"
     :"近くに、しゃとうの足あとがあるわ。会えるかしら";
   const tint=(timeCat==="deep_night"||timeCat==="bedtime"||timeCat==="night")?"tint-night"
     :timeCat==="morning"?"tint-morning":timeCat==="evening"?"tint-evening":"";
