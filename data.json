@@ -356,6 +356,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-21-1718-tsuchiura-machikado-kura.jpg"
+    },
+    {
+      "taken_at": "2026-12-22T08:37",
+      "prefecture": "茨城県",
+      "city": "つくば市",
+      "place_name": "筑波山神社 随神門前",
+      "diary": "筑波山神社の随神門、大きくてあたしがちっちゃく見えるわよ。朝日で石畳がぽかぽか、しっぽ立てて歩くね",
+      "weather": "晴れ",
+      "temperature_c": 3,
+      "sunrise": "06:47",
+      "sunset": "16:29",
+      "lat": 36.2136806,
+      "lng": 140.1013111,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-22-0837-tsukubasan-jinja.jpg"
     }
   ],
   "mails": [
@@ -376,7 +393,16 @@
       "place_name": "鹿島神宮",
       "prefecture": "茨城県",
       "title": "茨城に入ったわよ"
+    },
+    {
+      "body": "筑波山神社の随神門の前で、朝日が石畳を金色にしていたの。その景色をカードにして送るわね。寒い朝だったけれど、日なたはぽかぽかで、しっぽが自然に立っちゃったわよ。もずくより",
+      "created_at": "2026-12-22T08:37",
+      "image": "photos/2026-12-22-0837-tsukubasan-jinja.jpg",
+      "kind": "souvenir",
+      "place_name": "筑波山神社",
+      "prefecture": "茨城県",
+      "title": "筑波山の朝日カードよ"
     }
   ],
-  "updated": "2026-12-21T17:18"
+  "updated": "2026-12-22T08:37"
 }
