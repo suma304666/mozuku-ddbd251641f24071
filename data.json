@@ -305,6 +305,23 @@
       "guest_mode": null,
       "image": "photos/2026-12-21-0837-michi-no-eki-tamatsukuri.jpg",
       "is_favorite": false
+    },
+    {
+      "taken_at": "2026-12-21T11:23",
+      "prefecture": "茨城県",
+      "city": "土浦市",
+      "place_name": "霞ヶ浦総合公園・オランダ型風車",
+      "diary": "霞ヶ浦総合公園の風車、見上げたら羽根が空まで届きそうよ。こなちゃんが通りすがって、ちらっと挨拶していったわね",
+      "weather": "みぞれまじりの雨",
+      "temperature_c": 4,
+      "sunrise": "6:46",
+      "sunset": "16:28",
+      "lat": 36.061374,
+      "lng": 140.218356,
+      "guest_name": "こな",
+      "guest_mode": "passing",
+      "image": "photos/2026-12-21-1123-kasumigaura-sogo-park.jpg",
+      "is_favorite": false
     }
   ],
   "mails": [
@@ -327,5 +344,5 @@
       "title": "茨城に入ったわよ"
     }
   ],
-  "updated": "2026-12-21T08:37"
+  "updated": "2026-12-21T11:23:00+09:00"
 }
