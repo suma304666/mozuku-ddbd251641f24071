@@ -322,6 +322,23 @@
       "guest_mode": "passing",
       "image": "photos/2026-12-21-1123-kasumigaura-sogo-park.jpg",
       "is_favorite": false
+    },
+    {
+      "taken_at": "2026-12-21T14:41",
+      "prefecture": "茨城県",
+      "city": "土浦市",
+      "place_name": "土浦城・亀城公園 櫓門前",
+      "diary": "土浦城の櫓門まで来たわよ。濡れた落ち葉の匂いをくんくんしたら、雨が少し弱まってきたわね",
+      "weather": "小雨",
+      "temperature_c": 4,
+      "sunrise": "6:46",
+      "sunset": "16:28",
+      "lat": 36.084667,
+      "lng": 140.198553,
+      "guest_name": null,
+      "guest_mode": null,
+      "image": "photos/2026-12-21-1441-tsuchiura-castle.jpg",
+      "is_favorite": false
     }
   ],
   "mails": [
@@ -344,5 +361,5 @@
       "title": "茨城に入ったわよ"
     }
   ],
-  "updated": "2026-12-21T11:23:00+09:00"
+  "updated": "2026-12-21T14:41:00+09:00"
 }
