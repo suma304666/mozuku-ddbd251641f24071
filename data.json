@@ -339,6 +339,23 @@
       "guest_mode": null,
       "image": "photos/2026-12-21-1441-tsuchiura-castle.jpg",
       "is_favorite": false
+    },
+    {
+      "taken_at": "2026-12-21T17:18",
+      "prefecture": "茨城県",
+      "city": "土浦市",
+      "place_name": "土浦まちかど蔵「大徳」",
+      "diary": "まちかど蔵ののれん、蔵の字がどーんと大きいわよ。街灯の明かりで少し温まって、今夜は土浦で休むね",
+      "weather": "曇り時々小雨",
+      "temperature_c": 4,
+      "sunrise": "06:46",
+      "sunset": "16:28",
+      "lat": 36.082546,
+      "lng": 140.200169,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-21-1718-tsuchiura-machikado-kura.jpg"
     }
   ],
   "mails": [
@@ -361,5 +378,5 @@
       "title": "茨城に入ったわよ"
     }
   ],
-  "updated": "2026-12-21T14:41:00+09:00"
+  "updated": "2026-12-21T17:18"
 }
