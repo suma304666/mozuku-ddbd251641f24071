@@ -441,6 +441,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-22-1952-senbako.jpg"
+    },
+    {
+      "taken_at": "2026-12-23T08:37",
+      "prefecture": "茨城県",
+      "city": "水戸市",
+      "place_name": "偕楽園・好文亭前",
+      "diary": "偕楽園の好文亭、茅葺き屋根が朝日に光ってるわよ。梅はまだ眠ってるけど、枝先のつぼみが春を待ってるみたいね",
+      "weather": "晴れ",
+      "temperature_c": 5,
+      "sunrise": "06:46",
+      "sunset": "16:27",
+      "lat": 36.37306,
+      "lng": 140.456214,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-23-0837-kairakuen-kobuntei.jpg"
     }
   ],
   "mails": [
@@ -472,5 +489,5 @@
       "title": "筑波山の朝日カードよ"
     }
   ],
-  "updated": "2026-12-22T19:52"
+  "updated": "2026-12-23T08:37"
 }
