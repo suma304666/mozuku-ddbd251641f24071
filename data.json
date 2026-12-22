@@ -424,6 +424,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-22-1718-art-tower-mito.jpg"
+    },
+    {
+      "taken_at": "2026-12-22T19:52",
+      "prefecture": "茨城県",
+      "city": "水戸市",
+      "place_name": "千波湖 湖畔",
+      "diary": "千波湖の噴水、虹色に光って水面までゆらゆらよ。寒いから丸まって、今夜は早めに休むわね",
+      "weather": "晴れ時々曇り",
+      "temperature_c": 4,
+      "sunrise": "06:46",
+      "sunset": "16:27",
+      "lat": 36.3699225,
+      "lng": 140.4600678,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-22-1952-senbako.jpg"
     }
   ],
   "mails": [
@@ -455,5 +472,5 @@
       "title": "筑波山の朝日カードよ"
     }
   ],
-  "updated": "2026-12-22T17:18"
+  "updated": "2026-12-22T19:52"
 }
