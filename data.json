@@ -390,6 +390,23 @@
    "guest_mode": null,
    "is_favorite": false,
    "image": "photos/2026-12-22-1123-hitachi-soshagu.jpg"
+  },
+  {
+   "taken_at": "2026-12-22T14:41",
+   "prefecture": "茨城県",
+   "city": "笠間市",
+   "place_name": "笠間稲荷神社 拝殿前",
+   "diary": "笠間稲荷の拝殿前、日なたがぽかぽかよ。太いしめ縄を見上げてたら、少し眠くなってきたわね",
+   "weather": "晴れ",
+   "temperature_c": 12,
+   "sunrise": "06:47",
+   "sunset": "16:28",
+   "lat": 36.386041,
+   "lng": 140.254096,
+   "guest_name": null,
+   "guest_mode": null,
+   "is_favorite": false,
+   "image": "photos/2026-12-22-1441-kasama-inari.jpg"
   }
  ],
  "mails": [
@@ -421,5 +438,5 @@
    "title": "筑波山の朝日カードよ"
   }
  ],
- "updated": "2026-12-22T11:23"
+ "updated": "2026-12-22T14:41"
 }
