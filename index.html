@@ -36,8 +36,8 @@ h2{font-size:18px;font-weight:900;margin:0 0 10px}
 .card .pad{padding:16px}
 .paper-dots{background-image:radial-gradient(var(--border) 1.2px,transparent 1.3px);background-size:14px 14px}
 .diary{font-family:"Zen Maru Gothic",sans-serif;font-size:18px;font-weight:700;line-height:1.7}
-.hero-img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-@media(min-width:640px){.hero-img{aspect-ratio:4/3}}
+.hero-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 65%;display:block}
+
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;
   font-size:12px;font-weight:700;line-height:1.4}
@@ -63,7 +63,7 @@ h2{font-size:18px;font-weight:900;margin:0 0 10px}
 .link-btn svg{width:15px;height:15px}
 .thumb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .thumb-grid button{border:0;padding:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden}
-.thumb-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.thumb-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 65%;display:block}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
   background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
@@ -103,7 +103,7 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
 @media(min-width:640px){.album-grid{grid-template-columns:repeat(3,1fr)}}
 .album-card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);
   overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--text);box-shadow:var(--shadow)}
-.album-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.album-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 65%;display:block}
 .album-card .pad{padding:10px 12px 12px}
 .album-card .t{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .album-card .d{font-size:12px;color:var(--dim);line-height:1.55;margin-top:4px;
@@ -165,7 +165,7 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
   cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
 .x-btn svg{width:17px;height:17px}
 .sheet .body{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
-.sheet img.main{width:100%;border-radius:16px;display:block}
+.sheet img.main{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 65%;border-radius:16px;display:block}
 .sheet{touch-action:pan-y}
 .hero-img{cursor:pointer}
 .photo-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
