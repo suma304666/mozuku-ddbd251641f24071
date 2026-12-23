@@ -166,6 +166,15 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
 .x-btn svg{width:17px;height:17px}
 .sheet .body{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
 .sheet img.main{width:100%;border-radius:16px;display:block}
+.sheet{touch-action:pan-y}
+.hero-img{cursor:pointer}
+.photo-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.photo-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface-alt);color:var(--text);cursor:pointer;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.photo-nav button:disabled{opacity:.32;cursor:default}
+.photo-count{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:14px;text-align:center}
+.photo-hint{color:var(--dim);font-size:12px;font-weight:700;text-align:center;margin-top:2px}
 /* そっとのぞき見る（アプリ版スクショ準拠） */
 .sheet.peek{background:var(--bg)}
 .sheet.peek .sheet-head{display:none}
@@ -303,13 +312,13 @@ function renderToday(){
   <div class="head-row"><img class="face" src="photos/mozuku-face.jpg" alt="もずく">
     <div><h1>今日のもずく</h1>
     <div class="loc-line">${icon("pin",14)}いまは${esc(latest.prefecture)}${latest.city?"・"+esc(latest.city):""}の${esc(latest.place_name)}にいるわよ</div></div></div>
-  <div class="card"><img class="hero-img" src="${esc(latest.image)}" alt="">
+  <div class="card"><img class="hero-img" src="${esc(latest.image)}" alt="" onclick="openEntry('${esc(latest.taken_at)}','today')">
     <div class="pad paper-dots"><div class="diary">「${esc(latest.diary)}」</div>${chips(latest)}</div></div>
   <button class="peek-btn" onclick="peek()">${icon("eye",20)}そっとのぞき見る</button>
   <div class="peek-note">もずくに気づかれないように、いまの様子をそっと見るわよ</div>
   ${progressCard()}
   <h2 style="margin-top:22px">${dayLabel}</h2>
-  <div class="thumb-grid">${day.map(e=>`<button onclick="openEntry('${esc(e.taken_at)}')" aria-label="${esc(e.place_name)}"><img src="${esc(e.image)}" alt=""></button>`).join("")}</div>`;
+  <div class="thumb-grid">${day.map(e=>`<button onclick="openEntry('${esc(e.taken_at)}','today')" aria-label="${esc(e.place_name)}"><img src="${esc(e.image)}" alt=""></button>`).join("")}</div>`;
 }
 function proj(lng,lat,bounds,box){
   const [lng0,lng1,lat0,lat1]=bounds,[x,y,w,h]=box;
@@ -363,7 +372,7 @@ function renderMap(){
     <div class="map-wrap">${mapSVG()}</div>
     <div class="map-msg" id="mapMsg">${esc(mapMsg||"県をタップすると教えてあげるわよ")}</div></div>
   <div class="card"><div class="pad"><h2>訪れた場所</h2>
-    ${es.map(e=>`<button class="place-row" onclick="openEntry('${esc(e.taken_at)}')">
+    ${es.map(e=>`<button class="place-row" onclick="openEntry('${esc(e.taken_at)}','all')">
       <img src="${esc(e.image)}" alt=""><span><span class="t">${esc(e.place_name)}</span>
       <div class="s">${esc(e.prefecture)}${e.city?"・"+esc(e.city):""} ・ ${fmtDT(e.taken_at)}</div></span></button>`).join("")}
   </div></div>
@@ -394,7 +403,7 @@ function renderAlbum(){
     const prefs=[...new Set(g.items.map(e=>e.prefecture))].join("・");
     return `<div class="group-head">${g.date===today?"今日":fmtMD(g.date)}<span>${esc(prefs)}</span></div>
     <div class="album-grid">${g.items.map(e=>`
-      <div class="album-card" role="button" tabindex="0" onclick="openEntry('${esc(e.taken_at)}')">
+      <div class="album-card" role="button" tabindex="0" onclick="openEntry('${esc(e.taken_at)}','album')">
         ${isFav(e)?`<span class="fav-btn" aria-label="お気に入り">${icon("heart",19)}</span>`:""}
         <img src="${esc(e.image)}" alt=""><div class="pad">
         <div class="t">${esc(e.place_name)}</div>
@@ -469,22 +478,78 @@ function renderProfile(){
     return `<div class="route-item ${now?"now":done?"done":""}"><span class="num">${i+1}</span>${n}${now?'<span class="here">いまここ</span>':done?icon("paw",14):""}</div>`;
   }).join("")}</div>`;
 }
-function openSheet(title,html){
+let modalList=[],modalIndex=-1,touchStartX=null,touchStartY=null;
+function openSheet(title,html,keepEntry=false){
+  if(!keepEntry){modalList=[];modalIndex=-1;}
   document.querySelector(".sheet").classList.remove("peek");
   document.getElementById("sheetTitle").textContent=title;
   document.getElementById("sheetBody").innerHTML=html;
   document.getElementById("modalBack").classList.add("open");
   document.querySelector(".sheet").scrollTop=0;
 }
-function closeModal(){document.getElementById("modalBack").classList.remove("open")}
-function openEntry(takenAt){
-  const e=entries().find(x=>x.taken_at===takenAt);if(!e)return;
+function closeModal(){
+  document.getElementById("modalBack").classList.remove("open");
+  modalList=[];modalIndex=-1;
+}
+function entryListFor(scope){
+  const es=entries();
+  if(scope==="today"){
+    const today=todayJST();
+    let day=es.filter(e=>e.taken_at.startsWith(today));
+    if(!day.length&&es[0])day=es.filter(e=>e.taken_at.startsWith(es[0].taken_at.slice(0,10)));
+    return day;
+  }
+  if(scope==="album"){
+    return filter==="all"?es:filter==="fav"?es.filter(e=>isFav(e)):es.filter(e=>hasGuest(e,filter));
+  }
+  return es;
+}
+function openEntry(takenAt,scope="all"){
+  modalList=entryListFor(scope);
+  modalIndex=modalList.findIndex(x=>x.taken_at===takenAt);
+  if(modalIndex<0){modalList=entries();modalIndex=modalList.findIndex(x=>x.taken_at===takenAt);}
+  if(modalIndex<0)return;
+  renderEntrySheet();
+}
+function renderEntrySheet(){
+  const e=modalList[modalIndex];if(!e)return;
+  const total=modalList.length;
   openSheet(e.place_name,`
     <img class="main" src="${esc(e.image)}" alt="">
+    ${total>1?`<div class="photo-nav">
+      <button type="button" aria-label="前の写真" onclick="moveEntry(-1)" ${modalIndex===0?"disabled":""}>‹</button>
+      <div><div class="photo-count">${modalIndex+1} / ${total}</div>
+      <div class="photo-hint">左右にスワイプ</div></div>
+      <button type="button" aria-label="次の写真" onclick="moveEntry(1)" ${modalIndex===total-1?"disabled":""}>›</button>
+    </div>`:""}
     ${isFav(e)?`<div class="fav-wide">${icon("heart",19)}お気に入り</div>`:""}
     <div class="paper-dots" style="border-radius:14px;padding:14px;margin-top:12px">
-      <div class="diary">「${esc(e.diary)}」</div>${chips(e)}</div>`);
+      <div class="diary">「${esc(e.diary)}」</div>${chips(e)}</div>`,true);
 }
+function moveEntry(delta){
+  const next=modalIndex+delta;
+  if(next<0||next>=modalList.length)return;
+  modalIndex=next;
+  renderEntrySheet();
+}
+document.addEventListener("touchstart",event=>{
+  if(modalIndex<0||!document.getElementById("modalBack").classList.contains("open"))return;
+  const t=event.changedTouches[0];
+  touchStartX=t.clientX;touchStartY=t.clientY;
+},{passive:true});
+document.addEventListener("touchend",event=>{
+  if(modalIndex<0||touchStartX==null)return;
+  const t=event.changedTouches[0];
+  const dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;
+  touchStartX=null;touchStartY=null;
+  if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.4)return;
+  moveEntry(dx<0?1:-1);
+},{passive:true});
+document.addEventListener("keydown",event=>{
+  if(modalIndex<0||!document.getElementById("modalBack").classList.contains("open"))return;
+  if(event.key==="ArrowLeft")moveEntry(-1);
+  if(event.key==="ArrowRight")moveEntry(1);
+});
 function openMail(i){
   const ms=[...DATA.mails].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
   const m=ms[i];if(!m)return;
