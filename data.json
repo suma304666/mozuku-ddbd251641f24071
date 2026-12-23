@@ -492,6 +492,23 @@
       "guest_mode": "passing",
       "is_favorite": false,
       "image": "photos/2026-12-23-1441-mito-toshogu.jpg"
+    },
+    {
+      "taken_at": "2026-12-23T17:18",
+      "prefecture": "茨城県",
+      "city": "水戸市",
+      "place_name": "水戸駅北口・水戸黄門像前",
+      "diary": "水戸駅の黄門様たち、夜でも旅支度ばっちりよ。あたしも小さく並んで、明日はどっちへ行こうかしらね",
+      "weather": "曇りがち",
+      "temperature_c": 8,
+      "sunrise": "06:46",
+      "sunset": "16:27",
+      "lat": 36.37154,
+      "lng": 140.476328,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-23-1718-mito-station-komon.jpg"
     }
   ],
   "mails": [
@@ -523,5 +540,5 @@
       "title": "筑波山の朝日カードよ"
     }
   ],
-  "updated": "2026-12-23T14:56"
+  "updated": "2026-12-23T17:18"
 }
