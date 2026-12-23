@@ -97,6 +97,11 @@ nav .badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--pin
 .filters button{border:0;cursor:pointer;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;
   background:var(--surface-alt);color:var(--dim)}
 .filters button.on{background:var(--accent);color:#fff}
+.album-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px}
+.album-controls select{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+.sort-btns{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.sort-btns button{border:0;cursor:pointer;padding:8px 14px;font-size:13px;font-weight:700;background:var(--surface);color:var(--dim)}
+.sort-btns button.on{background:var(--accent);color:#fff}
 .group-head{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;margin:20px 0 10px}
 .group-head span{color:var(--dim);font-size:12px;font-weight:700;margin-left:6px}
 .album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -273,7 +278,16 @@ cloudsun:'<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/
 };
 const icon=(n,s)=>`<svg width="${s||22}" height="${s||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const ROUTE=["千葉県","茨城県","栃木県","群馬県","埼玉県","東京都","神奈川県","山梨県","静岡県","長野県","新潟県","福島県","宮城県","岩手県","青森県","北海道","秋田県","山形県","富山県","石川県","福井県","岐阜県","愛知県","三重県","滋賀県","京都府","大阪府","奈良県","和歌山県","兵庫県","岡山県","広島県","山口県","鳥取県","島根県","香川県","徳島県","高知県","愛媛県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
-let DATA=null,JAPAN=null,tab=(["today","map","album","mail","profile"].includes(location.hash.slice(1))?location.hash.slice(1):"today"),filter="all",mapMsg="";
+let DATA=null,JAPAN=null,tab=(["today","map","album","mail","profile"].includes(location.hash.slice(1))?location.hash.slice(1):"today"),filter="all",mapMsg="",albumSort=(localStorage.getItem("mozuku-album-sort")==="asc"?"asc":"desc"),albumMonth="all";
+function albumList(){
+  let list=entries();
+  if(filter==="fav")list=list.filter(e=>isFav(e));
+  else if(filter!=="all")list=list.filter(e=>hasGuest(e,filter));
+  if(albumMonth!=="all")list=list.filter(e=>e.taken_at.startsWith(albumMonth));
+  if(albumSort==="asc")list=[...list].reverse();
+  return list;
+}
+function setAlbumSort(v){albumSort=v;try{localStorage.setItem("mozuku-album-sort",v)}catch(_){}render()}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const entries=()=>[...DATA.entries].sort((a,b)=>b.taken_at.localeCompare(a.taken_at));
 const visited=()=>[...new Set(entries().map(e=>e.prefecture))];
@@ -385,7 +399,9 @@ function renderAlbum(){
   const es=entries();
   const count=n=>es.filter(e=>hasGuest(e,n)).length;
   const favCount=es.filter(e=>isFav(e)).length;
-  const list=filter==="all"?es:filter==="fav"?es.filter(e=>isFav(e)):es.filter(e=>hasGuest(e,filter));
+  const list=albumList();
+  const months=[...new Set(es.map(e=>e.taken_at.slice(0,7)))].sort().reverse();
+  const monthLabel=m=>{const[y,mo]=m.split("-");return `${y}年${Number(mo)}月（${es.filter(e=>e.taken_at.startsWith(m)).length}枚）`};
   const groups=[];
   for(const e of list){
     const d=e.taken_at.slice(0,10);
@@ -399,6 +415,16 @@ function renderAlbum(){
   <div class="sub" style="margin-top:6px">旅の写真がぜんぶで${es.length}枚あるわよ。タップすると大きく見られるね。</div>
   <div class="filters">${[["all",`ぜんぶ（${es.length}枚）`],["fav",`お気に入り（${favCount}枚）`],["こな",`こな（${count("こな")}枚）`],["しゃとう",`しゃとう（${count("しゃとう")}枚）`]]
     .map(([k,l])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${l}</button>`).join("")}</div>
+  <div class="album-controls">
+    <div class="sort-btns" role="group" aria-label="並び順">
+      <button class="${albumSort==="desc"?"on":""}" onclick="setAlbumSort('desc')">新しい順</button>
+      <button class="${albumSort==="asc"?"on":""}" onclick="setAlbumSort('asc')">古い順</button>
+    </div>
+    <select aria-label="年月で絞り込み" onchange="albumMonth=this.value;render()">
+      <option value="all" ${albumMonth==="all"?"selected":""}>すべての年月</option>
+      ${months.map(m=>`<option value="${m}" ${albumMonth===m?"selected":""}>${monthLabel(m)}</option>`).join("")}
+    </select>
+  </div>
   ${groups.length?groups.map(g=>{
     const prefs=[...new Set(g.items.map(e=>e.prefecture))].join("・");
     return `<div class="group-head">${g.date===today?"今日":fmtMD(g.date)}<span>${esc(prefs)}</span></div>
@@ -499,9 +525,7 @@ function entryListFor(scope){
     if(!day.length&&es[0])day=es.filter(e=>e.taken_at.startsWith(es[0].taken_at.slice(0,10)));
     return day;
   }
-  if(scope==="album"){
-    return filter==="all"?es:filter==="fav"?es.filter(e=>isFav(e)):es.filter(e=>hasGuest(e,filter));
-  }
+  if(scope==="album")return albumList();
   return es;
 }
 function openEntry(takenAt,scope="all"){
