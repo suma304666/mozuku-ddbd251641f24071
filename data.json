@@ -560,6 +560,23 @@
       "guest_mode": "together",
       "is_favorite": false,
       "image": "photos/2026-12-24-1718-michi-no-eki-mashiko.jpg"
+    },
+    {
+      "taken_at": "2026-12-25T08:37",
+      "prefecture": "栃木県",
+      "city": "益子町",
+      "place_name": "益子陶芸美術館",
+      "diary": "益子陶芸美術館の軒下で雨宿りよ。こなが水たまりをちょいちょいして、足先まで元気だわね",
+      "weather": "雨",
+      "temperature_c": 4,
+      "sunrise": "6:50",
+      "sunset": "16:30",
+      "lat": 36.46528,
+      "lng": 140.10417,
+      "guest_name": "こな",
+      "guest_mode": "together",
+      "is_favorite": false,
+      "image": "photos/2026-12-25-0837-mashiko-tougei-bijutsukan.jpg"
     }
   ],
   "mails": [
@@ -597,7 +614,16 @@
       "prefecture": "栃木県",
       "place_name": "益子・城内坂",
       "created_at": "2026-12-24T11:23"
+    },
+    {
+      "kind": "souvenir",
+      "title": "雨の益子のカードよ",
+      "body": "雨の益子からカードを送るわよ。益子陶芸美術館の軒下で、こなと一緒に雨宿りしたの。こなは水たまりが気になって仕方ないみたいで、あたしは濡れない場所でゆっくり見ていたわね。雨が弱まったら、また少しずつ進むわよ。もずくより",
+      "prefecture": "栃木県",
+      "place_name": "益子陶芸美術館",
+      "image": "photos/2026-12-25-0837-mashiko-tougei-bijutsukan.jpg",
+      "created_at": "2026-12-25T08:37"
     }
   ],
-  "updated": "2026-12-24T17:18"
+  "updated": "2026-12-25T08:37"
 }
