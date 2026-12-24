@@ -509,6 +509,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-23-1718-mito-station-komon.jpg"
+    },
+    {
+      "taken_at": "2026-12-24T11:23",
+      "prefecture": "栃木県",
+      "city": "益子町",
+      "place_name": "益子・城内坂",
+      "diary": "栃木に入って益子の城内坂よ。益子焼の壺、あたしの模様とおそろいみたいで、ついくんくんしちゃったわね",
+      "weather": "晴れ",
+      "temperature_c": 13,
+      "sunrise": "06:49",
+      "sunset": "16:29",
+      "lat": 36.463899,
+      "lng": 140.100348,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-24-1123-mashiko-jonai-zaka.jpg"
     }
   ],
   "mails": [
@@ -538,7 +555,15 @@
       "place_name": "筑波山神社",
       "prefecture": "茨城県",
       "title": "筑波山の朝日カードよ"
+    },
+    {
+      "kind": "letter",
+      "title": "栃木に入ったわよ",
+      "body": "水戸から西へ進んで、栃木県の益子に着いたわよ。城内坂は陶器のお店がずらりで、茶色い壺や器があたしの三毛模様とおそろいみたいだったわね。晴れてぽかぽかだから、今日はゆっくり器を眺めながら歩くわよ。",
+      "prefecture": "栃木県",
+      "place_name": "益子・城内坂",
+      "created_at": "2026-12-24T11:23"
     }
   ],
-  "updated": "2026-12-23T22:22"
+  "updated": "2026-12-24T11:23"
 }
