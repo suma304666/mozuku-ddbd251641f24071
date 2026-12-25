@@ -611,6 +611,23 @@
    "guest_mode": "together",
    "is_favorite": false,
    "image": "photos/2026-12-25-1441-saimyoji-mashiko.jpg"
+  },
+  {
+   "city": "益子町",
+   "diary": "益子駅の時計台の下で、こなとはここまでね。またどこかで落ち合いましょう、雨に濡れないで帰るのよ",
+   "guest_mode": "farewell",
+   "guest_name": "こな",
+   "image": "photos/2026-12-25-1718-mashiko-station.jpg",
+   "lat": 36.4633222,
+   "lng": 140.0889306,
+   "place_name": "益子駅 時計台前",
+   "prefecture": "栃木県",
+   "sunrise": "06:50",
+   "sunset": "16:30",
+   "taken_at": "2026-12-25T17:18",
+   "temperature_c": 4,
+   "weather": "小雨",
+   "is_favorite": false
   }
  ],
  "mails": [
@@ -659,5 +676,5 @@
    "created_at": "2026-12-25T08:37"
   }
  ],
- "updated": "2026-12-25T14:41"
+ "updated": "2026-12-25T17:20:00.651620+09:00"
 }
