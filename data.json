@@ -628,6 +628,23 @@
    "temperature_c": 4,
    "weather": "小雨",
    "is_favorite": false
+  },
+  {
+   "taken_at": "2026-12-25T19:52",
+   "prefecture": "栃木県",
+   "city": "益子町",
+   "place_name": "益子焼窯元つかもと 登り窯前",
+   "diary": "つかもとの登り窯、夜は静かで土の匂いがするわよ。雨も上がってきたし、丸まって早めに休むね",
+   "weather": "小雨のち曇り",
+   "temperature_c": 3,
+   "sunrise": "06:49",
+   "sunset": "16:30",
+   "lat": 36.464028,
+   "lng": 140.116083,
+   "guest_name": null,
+   "guest_mode": null,
+   "is_favorite": false,
+   "image": "photos/2026-12-25-1952-tsukamoto-noborigama.jpg"
   }
  ],
  "mails": [
@@ -676,5 +693,5 @@
    "created_at": "2026-12-25T08:37"
   }
  ],
- "updated": "2026-12-25T17:20:00.651620+09:00"
+ "updated": "2026-12-25T19:54:26.276929+09:00"
 }
