@@ -594,6 +594,23 @@
    "guest_mode": "together",
    "is_favorite": false,
    "image": "photos/2026-12-25-1123-hamada-shoji-sankokan.jpg"
+  },
+  {
+   "taken_at": "2026-12-25T14:41",
+   "prefecture": "栃木県",
+   "city": "益子町",
+   "place_name": "西明寺 本堂前",
+   "diary": "西明寺の大きな屋根の下で雨宿りよ。こなが縁側の下からひょいっと出てきて、探検気分だわね",
+   "weather": "雨",
+   "temperature_c": 5,
+   "sunrise": "6:50",
+   "sunset": "16:30",
+   "lat": 36.45278,
+   "lng": 140.117361,
+   "guest_name": "こな",
+   "guest_mode": "together",
+   "is_favorite": false,
+   "image": "photos/2026-12-25-1441-saimyoji-mashiko.jpg"
   }
  ],
  "mails": [
@@ -642,5 +659,5 @@
    "created_at": "2026-12-25T08:37"
   }
  ],
- "updated": "2026-12-25T11:23"
+ "updated": "2026-12-25T14:41"
 }
