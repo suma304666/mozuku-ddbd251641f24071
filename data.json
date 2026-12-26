@@ -679,6 +679,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-26-1123-heiwa-kannon-oya.jpg"
+    },
+    {
+      "taken_at": "2026-12-26T14:41",
+      "prefecture": "栃木県",
+      "city": "宇都宮市",
+      "place_name": "宇都宮二荒山神社 石段",
+      "diary": "二荒山神社の石段、一段ずつ登るわよ。丸い植え込みに目がいっちゃうけど、街の真ん中とは思えない静けさね",
+      "weather": "曇りがち",
+      "temperature_c": 6,
+      "sunrise": "06:50",
+      "sunset": "16:31",
+      "lat": 36.562694,
+      "lng": 139.885694,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-26-1441-futaarayama-jinja-utsunomiya.jpg"
     }
   ],
   "mails": [
@@ -727,5 +744,5 @@
       "created_at": "2026-12-25T08:37"
     }
   ],
-  "updated": "2026-12-26T11:23:00+09:00"
+  "updated": "2026-12-26T14:41:00+09:00"
 }
