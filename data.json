@@ -696,6 +696,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-26-1441-futaarayama-jinja-utsunomiya.jpg"
+    },
+    {
+      "taken_at": "2026-12-26T17:18",
+      "prefecture": "栃木県",
+      "city": "宇都宮市",
+      "place_name": "カトリック松が峰教会",
+      "diary": "松が峰教会の石の壁、夜の明かりでほんのり金色よ。窓の明かりを眺めてたら、今日はここで静かに休みたくなったわね",
+      "weather": "曇りがち",
+      "temperature_c": null,
+      "sunrise": "06:50",
+      "sunset": "16:31",
+      "lat": null,
+      "lng": null,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-26-1718-matsugamine-church-utsunomiya.jpg"
     }
   ],
   "mails": [
@@ -744,5 +761,5 @@
       "created_at": "2026-12-25T08:37"
     }
   ],
-  "updated": "2026-12-26T14:41:00+09:00"
+  "updated": "2026-12-26T17:18"
 }
