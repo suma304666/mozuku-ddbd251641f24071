@@ -764,6 +764,23 @@
       "guest_mode": null,
       "is_favorite": false,
       "image": "photos/2026-12-27-1441-tochigi-kura-no-machi-uzumagawa.jpg"
+    },
+    {
+      "taken_at": "2026-12-27T17:18",
+      "prefecture": "栃木県",
+      "city": "栃木市",
+      "place_name": "嘉右衛門町・例幣使街道",
+      "diary": "嘉右衛門町の通り、夜は街灯がぽつぽつよ。格子戸のそばの植木鉢をくんくんして、今日はこの辺でゆっくり休むね",
+      "weather": "晴れ",
+      "temperature_c": 4,
+      "sunrise": "06:51",
+      "sunset": "16:32",
+      "lat": 36.3873,
+      "lng": 139.733,
+      "guest_name": null,
+      "guest_mode": null,
+      "is_favorite": false,
+      "image": "photos/2026-12-27-1718-tochigi-kaemoncho.jpg"
     }
   ],
   "mails": [
@@ -812,5 +829,5 @@
       "created_at": "2026-12-25T08:37"
     }
   ],
-  "updated": "2026-12-27T14:41"
+  "updated": "2026-12-27T17:18"
 }
