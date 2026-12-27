@@ -730,6 +730,23 @@
    "guest_mode": null,
    "is_favorite": false,
    "image": "photos/2026-12-27-0837-utsunomiya-gyoza-statue.jpg"
+  },
+  {
+   "taken_at": "2026-12-27T11:23",
+   "prefecture": "栃木県",
+   "city": "宇都宮市",
+   "place_name": "宇都宮城址公園",
+   "diary": "宇都宮城址公園の土塁のそばで日なたぼっこよ。こながしっぽを立てて駆け寄ってきて、元気いっぱいだわね",
+   "weather": "晴れ",
+   "temperature_c": 6,
+   "sunrise": "06:51",
+   "sunset": "16:31",
+   "lat": 36.55444,
+   "lng": 139.88583,
+   "guest_name": "こな",
+   "guest_mode": "passing",
+   "is_favorite": false,
+   "image": "photos/2026-12-27-1123-utsunomiya-castle-ruins-park.jpg"
   }
  ],
  "mails": [
@@ -778,5 +795,5 @@
    "created_at": "2026-12-25T08:37"
   }
  ],
- "updated": "2026-12-27T08:37"
+ "updated": "2026-12-27T11:23"
 }
